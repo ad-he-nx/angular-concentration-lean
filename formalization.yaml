@@ -1,0 +1,157 @@
+version: v0.4
+project:
+  name: A diagonal projection estimate and a common null carrier for scalar measures
+  description: 'A family of orthogonal pieces may sample a different error vector on every cell
+    of a partition. Suppose that the pieces satisfy Bessel’s inequality, that each error has
+    a series expansion with a common summable majorant of total cost B, and that the corrected
+    residual in each of n cells has norm at most D/n. If the pieces applied to the source sum
+    to the same vector on every mesh, that vector has norm at most B.
+
+
+    For a family of measures whose masses are squared norms of continuous linear images, apply
+    this estimate on measurable sets that miss a summable amount of each window in a countable
+    family. Eventual mesh estimates with square-summable costs for each member of a dense family
+    imply that one null set carries every measure on the union of the windows. Any absolutely
+    continuous measure dominated by one of these measures vanishes there. These are abstract
+    steps in a spectral argument for Schrödinger operators. The construction of the operators
+    and the claimed sharp threshold remain outside the formalization.'
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.FA
+  - math.SP
+  msc2020:
+  - 46C05
+  - 47B15
+  - 28A12
+sources:
+- title: Angular concentration and a sharp weighted threshold for nonnegative potentials
+  authors:
+  - Adam Henriksson
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  note: 27 December 2026. Section 2, Lemma 4, equations (4) and (5), p. 5, and the null-carrier
+    argument in Section 7, proof of Theorems 2 and 3, p. 35. Only the abstract steps specified
+    in the alignment are formalized.
+  id: doi:10.5281/zenodo.25673364
+  author_endorsement: participated
+  license: CC-BY-4.0
+- title: Methods of Modern Mathematical Physics I. Functional Analysis
+  authors:
+  - M. Reed
+  - B. Simon
+  location: Revised and enlarged edition, Academic Press, 1980, Chapter VIII
+  type: book
+  relationship: background
+  note: Spectral theorem background for the projection interpretation in Lemma 4. The abstract
+    mesh statement takes the required properties as hypotheses. Reference [23].
+- title: Schrödinger operators in the twenty-first century
+  authors:
+  - B. Simon
+  location: Mathematical Physics 2000, Imperial College Press, 2000, pp. 283–288, Problem 8
+  type: paper
+  relationship: background
+  note: The multidimensional square-integrability question motivating the preprint. Reference
+    [30].
+  id: https://web.ma.utexas.edu/mp_arc/e/00-78.latex
+- title: 'Lenses make many points: Pure point spectrum disproves Simon’s L² conjecture'
+  authors:
+  - S. Becker
+  - M. Yang
+  location: https://arxiv.org/abs/2610.31637v1
+  type: paper
+  relationship: background
+  note: Theorem 1.1 and Section 3, Lemmas 3.2–3.5. Background on angular concentration, transverse
+    transport and reflecting layers in the preprint. The cell estimates are assumed in this
+    project. Reference [1].
+  id: arXiv:2610.31637v1
+- title: Progress on Simon’s multidimensional L² conjecture
+  authors:
+  - S. Siraji
+  location: https://doi.org/10.5281/zenodo.21521842
+  type: paper
+  relationship: background
+  note: Earlier work on finite families of angular data cited in the preprint’s outline. Reference
+    [32].
+  id: doi:10.5281/zenodo.21521842
+- title: Wave propagation through sparse potential barriers
+  authors:
+  - S. A. Denisov
+  location: https://arxiv.org/abs/math-ph/0511008
+  type: paper
+  relationship: background
+  note: Context for sparse barriers in the preprint’s outline. Reference [8].
+  id: arXiv:math-ph/0511008
+related_formalizations:
+- id: https://zenodo.org/records/25673364
+  relationship: adapts
+  note: The ten modules in Weighted-threshold/verification accompany the cited preprint. Projection.lean
+    contains the diagonal estimate. Carrier.lean contains the measure-theoretic argument for
+    a given family. This project also proves the passage from residual series on a dense family
+    to a common carrier for every vector.
+status:
+  scope: Two comparison targets. The first proves the mesh estimate from orthogonal pieces,
+    Bessel bounds, absolutely majorized series and a uniform cell error. The second combines
+    that estimate with a countable exhaustion, measure estimates and continuity on a dense family
+    to obtain a common null carrier and vanishing of every dominated absolutely continuous part.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: AI assistance with the research, programs and a manuscript draft. The main AI
+      contributions to the proof came from GPT-6.3 Astra.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: OpenAI Codex (GPT-6) adapted the ten Lean files to the module system, moved
+      the axiom reports out of the proof files, wrote the comparison statements, formulated
+      and proved the combined carrier criterion, prepared the project files and documentation,
+      and ran local checks.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The spectral theorem and the analytic estimates that produce the mesh data are
+    inputs to the paper’s application. In Lean the cell maps need only have orthogonal ranges
+    and satisfy a Bessel bound. No self-adjoint operator, projection-valued measure, differential
+    equation or potential is constructed. The abstract measure argument fixes one system of
+    data, permits zero maps and atoms, and gives no conclusion about eigenvalues, spectral multiplicity
+    or a common exceptional set across different operators. Neither the sharp threshold nor
+    any of Theorems 1–3 in full is a comparison target.
+review:
+  status: self-assessed
+  notes: Local proof checks. No independent review is claimed.
+alignment:
+  namespace: Angular
+  statements:
+  - source: Section 2, p. 5, Lemma 4. Abstract diagonal estimate after partitioning and applying
+      the spectral theorem, including equation (5).
+    lean: Angular.diagonal
+    module: AngularProof.Projection
+    status: proved
+  - source: Section 7, p. 35, proof of Theorems 2 and 3. Common null carrier for fixed data,
+      with the mesh estimate and an explicit conclusion for dominated absolutely continuous
+      measures.
+    lean: Angular.commonCarrier
+    module: Solution
+    status: proved
