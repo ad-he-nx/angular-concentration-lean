@@ -9,7 +9,7 @@ public import Mathlib.Topology.DenseEmbedding
 /-!
 # From diagonal residuals to a common null carrier
 
-Abstract steps from the proof of Adam Henriksson, *Angular concentration and a
+Abstract steps from the proof in *Angular concentration and a
 sharp weighted threshold for nonnegative potentials* (Zenodo 25673364).
 The spectral theorem, the existence of the partial waves and the potential
 construction are outside these statements. The estimates concern fixed input
